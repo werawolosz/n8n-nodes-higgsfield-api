@@ -1,0 +1,109 @@
+{
+	"name": "Higgsfield: Soul character image to video",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "7f0d7f5e-1d1e-4d5a-9a52-0f4c1b8a0001",
+			"name": "When clicking 'Execute workflow'",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "generation",
+				"operation": "generateSoulImage",
+				"prompt": "Editorial portrait on a rooftop at golden hour, film grain, looking at the camera",
+				"aspectRatio": "9:16",
+				"resolution": "1080p",
+				"batchSize": 1,
+				"soulId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "REPLACE-WITH-YOUR-SOUL-ID"
+				},
+				"style": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"additionalFields": {},
+				"waitForResult": true,
+				"options": {
+					"maxCostUsd": 0.05
+				}
+			},
+			"id": "7f0d7f5e-1d1e-4d5a-9a52-0f4c1b8a0002",
+			"name": "Soul 2 Image",
+			"type": "n8n-nodes-higgsfield-api.higgsfield",
+			"typeVersion": 1,
+			"position": [220, 0]
+		},
+		{
+			"parameters": {
+				"resource": "generation",
+				"operation": "generate",
+				"task": "imageToVideo",
+				"model": {
+					"__rl": true,
+					"mode": "list",
+					"value": "bytedance/seedance-2.5/image-to-video",
+					"cachedResultName": "Seedance 2.5 · Image to Video"
+				},
+				"prompt": "She turns to the camera and smiles, slow push-in",
+				"mediaInputs": {
+					"input": [
+						{
+							"attachAs": "startImage",
+							"source": "url",
+							"url": "={{ $json.outputUrls[0] }}"
+						}
+					]
+				},
+				"parameters": "{}",
+				"waitForResult": true,
+				"options": {
+					"maxCostUsd": 1.5,
+					"downloadOutput": true,
+					"maxWaitMinutes": 20
+				},
+				"commonSettings": {
+					"duration": 5,
+					"resolution": "720p"
+				}
+			},
+			"id": "7f0d7f5e-1d1e-4d5a-9a52-0f4c1b8a0003",
+			"name": "Image to Video",
+			"type": "n8n-nodes-higgsfield-api.higgsfield",
+			"typeVersion": 1,
+			"position": [440, 0]
+		}
+	],
+	"connections": {
+		"When clicking 'Execute workflow'": {
+			"main": [
+				[
+					{
+						"node": "Soul 2 Image",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Soul 2 Image": {
+			"main": [
+				[
+					{
+						"node": "Image to Video",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

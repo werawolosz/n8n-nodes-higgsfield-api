@@ -1,0 +1,49 @@
+{
+	"name": "Higgsfield: handle finished generations with the trigger",
+	"nodes": [
+		{
+			"parameters": {
+				"events": ["completed"],
+				"options": {}
+			},
+			"id": "9b2c0021-3a4b-4c5d-8e6f-7a8b9c0d1e2f",
+			"name": "Higgsfield Trigger",
+			"type": "n8n-nodes-higgsfield-api.higgsfieldTrigger",
+			"typeVersion": 1,
+			"position": [0, 0],
+			"webhookId": "9b2c0029-3a4b-4c5d-8e6f-7a8b9c0d1e2f"
+		},
+		{
+			"parameters": {
+				"resource": "generation",
+				"operation": "get",
+				"requestId": "={{ $json.request_id }}",
+				"waitForResult": false,
+				"options": {
+					"downloadOutput": true
+				}
+			},
+			"id": "9b2c0022-3a4b-4c5d-8e6f-7a8b9c0d1e2f",
+			"name": "Download Result",
+			"type": "n8n-nodes-higgsfield-api.higgsfield",
+			"typeVersion": 1,
+			"position": [220, 0]
+		}
+	],
+	"connections": {
+		"Higgsfield Trigger": {
+			"main": [
+				[
+					{
+						"node": "Download Result",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

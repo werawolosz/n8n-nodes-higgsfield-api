@@ -1,0 +1,105 @@
+{
+	"name": "Higgsfield: generate with webhook and Wait",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "8a1e8f6f-2e2f-4e6b-8b63-1f5d2c9b0001",
+			"name": "When clicking 'Execute workflow'",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "generation",
+				"operation": "generate",
+				"task": "textToVideo",
+				"model": {
+					"__rl": true,
+					"mode": "list",
+					"value": "kling-video/v3.0-turbo/text-to-video",
+					"cachedResultName": "Kling 3.0 Turbo · Text to Video"
+				},
+				"prompt": "A paper boat drifting down a rainy street, macro lens",
+				"parameters": "{}",
+				"waitForResult": false,
+				"options": {
+					"maxCostUsd": 1,
+					"webhookUrl": "={{ $execution.resumeUrl }}"
+				}
+			},
+			"id": "8a1e8f6f-2e2f-4e6b-8b63-1f5d2c9b0002",
+			"name": "Start Generation",
+			"type": "n8n-nodes-higgsfield-api.higgsfield",
+			"typeVersion": 1,
+			"position": [220, 0]
+		},
+		{
+			"parameters": {
+				"resume": "webhook",
+				"httpMethod": "POST",
+				"options": {}
+			},
+			"id": "8a1e8f6f-2e2f-4e6b-8b63-1f5d2c9b0003",
+			"name": "Wait for Higgsfield",
+			"type": "n8n-nodes-base.wait",
+			"typeVersion": 1.1,
+			"position": [440, 0],
+			"webhookId": "8a1e8f6f-2e2f-4e6b-8b63-1f5d2c9b0004"
+		},
+		{
+			"parameters": {
+				"resource": "generation",
+				"operation": "get",
+				"requestId": "={{ $('Start Generation').item.json.request_id }}",
+				"waitForResult": false,
+				"options": {
+					"downloadOutput": true
+				}
+			},
+			"id": "8a1e8f6f-2e2f-4e6b-8b63-1f5d2c9b0005",
+			"name": "Get Result",
+			"type": "n8n-nodes-higgsfield-api.higgsfield",
+			"typeVersion": 1,
+			"position": [660, 0]
+		}
+	],
+	"connections": {
+		"When clicking 'Execute workflow'": {
+			"main": [
+				[
+					{
+						"node": "Start Generation",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Start Generation": {
+			"main": [
+				[
+					{
+						"node": "Wait for Higgsfield",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Wait for Higgsfield": {
+			"main": [
+				[
+					{
+						"node": "Get Result",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

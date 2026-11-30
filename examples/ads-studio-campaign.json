@@ -1,0 +1,55 @@
+{
+	"name": "Higgsfield: Ads Studio campaign images",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "9b2c0011-3a4b-4c5d-8e6f-7a8b9c0d1e2f",
+			"name": "When clicking 'Execute workflow'",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "studio",
+				"operation": "generateAds",
+				"prompt": "Launch of our cold brew can: bold, playful, summer vibe, for Instagram feed",
+				"imageUrls": "https://example.com/product.png",
+				"imageBinaryFields": "",
+				"aspectRatio": "4:5",
+				"batchSize": 4,
+				"additionalFields": {
+					"language": "Polish",
+					"niche": "specialty coffee",
+					"targetAudience": "students in big cities, 18-25"
+				},
+				"waitForResult": true,
+				"options": {
+					"maxCostUsd": 0.5,
+					"downloadOutput": true
+				}
+			},
+			"id": "9b2c0012-3a4b-4c5d-8e6f-7a8b9c0d1e2f",
+			"name": "Generate Ads",
+			"type": "n8n-nodes-higgsfield-api.higgsfield",
+			"typeVersion": 1,
+			"position": [220, 0]
+		}
+	],
+	"connections": {
+		"When clicking 'Execute workflow'": {
+			"main": [
+				[
+					{
+						"node": "Generate Ads",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

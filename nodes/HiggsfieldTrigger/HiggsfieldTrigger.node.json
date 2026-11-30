@@ -1,0 +1,19 @@
+{
+	"node": "n8n-nodes-higgsfield-api.higgsfieldTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/werawolosz/n8n-nodes-higgsfield-api#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/werawolosz/n8n-nodes-higgsfield-api#higgsfield-trigger"
+			}
+		]
+	},
+	"alias": ["higgsfield webhook", "video ready", "generation finished", "ai video"]
+}

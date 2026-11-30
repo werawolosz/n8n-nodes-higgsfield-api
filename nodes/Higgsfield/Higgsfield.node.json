@@ -1,0 +1,33 @@
+{
+	"node": "n8n-nodes-higgsfield-api.higgsfield",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/werawolosz/n8n-nodes-higgsfield-api#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/werawolosz/n8n-nodes-higgsfield-api#readme"
+			}
+		]
+	},
+	"alias": [
+		"video",
+		"image",
+		"soul",
+		"soul id",
+		"kling",
+		"seedance",
+		"hailuo",
+		"wan",
+		"cinema studio",
+		"marketing studio",
+		"ads",
+		"ai video",
+		"ai image"
+	]
+}

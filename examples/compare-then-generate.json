@@ -1,0 +1,127 @@
+{
+	"name": "Higgsfield: compare model costs, then generate with the cheapest",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "9b2c0001-3a4b-4c5d-8e6f-7a8b9c0d1e2f",
+			"name": "When clicking 'Execute workflow'",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "model",
+				"operation": "compareCosts",
+				"task": "imageToVideo",
+				"prompt": "She turns to the camera and smiles, slow push-in",
+				"mediaInputs": {
+					"input": [
+						{
+							"attachAs": "startImage",
+							"source": "url",
+							"url": "https://example.com/your-photo.jpg"
+						}
+					]
+				},
+				"commonSettings": {
+					"duration": 5
+				},
+				"parameters": "{}",
+				"options": {
+					"includeFailed": false
+				}
+			},
+			"id": "9b2c0002-3a4b-4c5d-8e6f-7a8b9c0d1e2f",
+			"name": "Compare Costs",
+			"type": "n8n-nodes-higgsfield-api.higgsfield",
+			"typeVersion": 1,
+			"position": [220, 0]
+		},
+		{
+			"parameters": {
+				"maxItems": 1
+			},
+			"id": "9b2c0003-3a4b-4c5d-8e6f-7a8b9c0d1e2f",
+			"name": "Cheapest",
+			"type": "n8n-nodes-base.limit",
+			"typeVersion": 1,
+			"position": [440, 0]
+		},
+		{
+			"parameters": {
+				"resource": "generation",
+				"operation": "generate",
+				"task": "imageToVideo",
+				"model": {
+					"__rl": true,
+					"mode": "id",
+					"value": "={{ $json.model }}"
+				},
+				"prompt": "She turns to the camera and smiles, slow push-in",
+				"mediaInputs": {
+					"input": [
+						{
+							"attachAs": "startImage",
+							"source": "url",
+							"url": "https://example.com/your-photo.jpg"
+						}
+					]
+				},
+				"commonSettings": {
+					"duration": 5
+				},
+				"parameters": "{}",
+				"waitForResult": true,
+				"options": {
+					"maxCostUsd": "={{ $json.usd * 1.2 }}",
+					"downloadOutput": true,
+					"maxWaitMinutes": 20
+				}
+			},
+			"id": "9b2c0004-3a4b-4c5d-8e6f-7a8b9c0d1e2f",
+			"name": "Generate Video",
+			"type": "n8n-nodes-higgsfield-api.higgsfield",
+			"typeVersion": 1,
+			"position": [660, 0]
+		}
+	],
+	"connections": {
+		"When clicking 'Execute workflow'": {
+			"main": [
+				[
+					{
+						"node": "Compare Costs",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Compare Costs": {
+			"main": [
+				[
+					{
+						"node": "Cheapest",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Cheapest": {
+			"main": [
+				[
+					{
+						"node": "Generate Video",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	}
+}
