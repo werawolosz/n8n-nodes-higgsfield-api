@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-higgsfield-api",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "n8n nodes for the Higgsfield API: 83 image and video models, Cinema/Marketing/Ads Studio, model cost comparison, Soul ID, presets, usage, and a webhook trigger",
 	"license": "MIT",
 	"homepage": "https://github.com/werawolosz/n8n-nodes-higgsfield-api#readme",
