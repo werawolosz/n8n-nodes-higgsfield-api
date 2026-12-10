@@ -33,7 +33,7 @@ There is another community package for Higgsfield (`n8n-nodes-higgsfield`). This
 
 ## Installation
 
-Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation. Package name: `n8n-nodes-higgsfield-api`.
+Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation. Package name: `n8n-nodes-higgsfield-api` ([on npm](https://www.npmjs.com/package/n8n-nodes-higgsfield-api)).
 
 ## Credentials
 
